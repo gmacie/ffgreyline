@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv
+
+# PyInstaller / Build Output
+*.spec
+build/
+dist/
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating Systems
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Project Specific - FFGreyline
+*.exe
+exports/
+*.log
+
+# Keep these text files
+!requirements.txt
+!README.md
+!SPIDER_SETUP.txt
+!ICON_README.txt
+
+# User Configuration Files
+.dark_overlap_config.json
+~/.dark_overlap_config.json
+
+# Temporary Files
+*.tmp
+*.bak
+*.cache
+
+# Test Coverage
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+*.cover
+
+# Jupyter
+.ipynb_checkpoints
+
+# Environment Files
+.env
+.env.local

@@ -1,0 +1,27 @@
+# K2FF DX Spider Setup
+
+## For Development (Running from Python):
+
+1. Copy `k2ff_spider.png` to `C:\ffgreyline\`
+2. Run `python ffgreyline.py`
+3. You should see the DX Spider in the top-right corner!
+
+## For EXE Build:
+
+The `build_exe.bat` script will automatically include `k2ff_spider.png` in the EXE.
+
+Just make sure `k2ff_spider.png` is in the same folder as `ffgreyline.py` before building.
+
+## Image Details:
+
+- **Source**: K2FF's QRZ.com profile graphic
+- **Size in app**: 120x80 pixels
+- **Position**: Top-right corner of header
+- **Tooltip**: "K2FF - The DX Spider" (hover to see)
+
+## If Image Doesn't Show:
+
+The app will still work fine, you just won't see the spider graphic.
+Check that `k2ff_spider.png` is in the same directory as the .exe or .py file.
+
+73! The DX Spider watches over your grey line calculations! 🕷️📡
