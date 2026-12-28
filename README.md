@@ -38,7 +38,7 @@ Large countries such as Russia, China, Australia and Brazil are split into regio
 ## One station
 
 Type a country, prefix, callsign or grid, or click the map, to list every period when both ends
-are dark. Click one to see it on the map. **Export** saves the list as a text file.
+are dark, and the bands you still need that country on. Click one to see it on the map. **Export** saves the list as a text file.
 
 The strip under the map shows daylight, dark and greyline at each end. Click or drag it to
 change the time, and **Live** returns to now.

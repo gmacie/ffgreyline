@@ -67,6 +67,7 @@ def test_log4om_database(tmp_path):
     log = logs.open_log("Log4OM", str(path), None)
     assert log.needed(339, BANDS) == ["80m", "40m", "30m"]
     assert log.needed(339, BANDS, "worked") == ["40m", "30m"]
+    assert log.status(339, BANDS) == (["40m", "30m"], ["80m"], ["160m"])
 
 
 def test_log4om_log_is_found_from_its_settings(tmp_path, monkeypatch):

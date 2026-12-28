@@ -44,6 +44,7 @@ class Place:
     detail: str
     lat: float
     lon: float
+    dxcc: int = 0           # 0 when the country isn't known, as for a grid
 
 
 class Cty:
@@ -114,7 +115,8 @@ class Cty:
             if e.name not in seen:
                 seen.add(e.name)
                 label = f"{call} ({e.name})" if call else e.name
-                out.append(Place(label, f"{e.prefix}  {e.continent}", lat, lon))
+                out.append(Place(label, f"{e.prefix}  {e.continent}", lat, lon,
+                                 int(DXCC.get(e.prefix, 0))))
 
         def entity(e: Entity) -> None:
             add(e, e.lat, e.lon)

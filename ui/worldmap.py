@@ -197,7 +197,8 @@ class WorldMap(ft.Container):
         self._viewer = ft.InteractiveViewer(
             content=ft.GestureDetector(self._stack, on_tap_up=self._tapped,
                                        mouse_cursor=ft.MouseCursor.PRECISE),
-            min_scale=1, max_scale=8, on_transform_changed=self._zoomed)
+            min_scale=1, max_scale=8, scale_factor=550,     # higher is gentler per wheel click
+            on_transform_changed=self._zoomed)
         self.content = self._viewer
 
     @property
