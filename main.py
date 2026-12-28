@@ -609,6 +609,28 @@ class App:
         logger = ft.Dropdown(label="Logger", value=kind or "None", width=150, dense=True, border_color=C.LINE,
                              options=[ft.DropdownOption(key=k, text=k) for k in logs.LOGGERS + ["None"]])
         path = field("Log file, or Logger32 folder", where, expand=True)
+
+        def on_logger(e):
+            path.value = logs.find_log(logger.value)
+            problem.value = "" if path.value or logger.value == "None" else \
+                f"Couldn't find your {logger.value} log. Click the folder to choose it."
+            self.page.update()
+
+        async def browse(e):
+            picker = ft.FilePicker()
+            if logger.value == "Logger32":
+                chosen = await picker.get_directory_path(dialog_title="Logger32 folder")
+            else:
+                types = {"Log4OM": ["sqlite"], "N3FJP": ["mdb"], "DXKeeper": ["mdb"]}.get(
+                    logger.value, ["adi", "adif"])
+                files = await picker.pick_files(dialog_title=f"{logger.value} log", allowed_extensions=types,
+                                                file_type=ft.FilePickerFileType.CUSTOM)
+                chosen = files[0].path if files else None
+            if chosen:
+                path.value, problem.value = chosen, ""
+                self.page.update()
+
+        logger.on_select = on_logger
         until = ft.Dropdown(label="I need a band until it is", value=c.need_until, width=440, dense=True,
                             border_color=C.LINE,
                             options=[ft.DropdownOption(key="confirmed", text="Confirmed by LoTW or card"),
@@ -648,6 +670,8 @@ class App:
             c.default_days, c.greyline_minutes, c.own_minutes, c.ahead_minutes = d, m, o, a
             c.need_until = until.value
             chosen = (logger.value, path.value.strip().strip('"'))
+            if chosen[0] == "None":
+                chosen = ("None", "")
             if chosen != (kind or "None", where):
                 c.logger, c.log_path = chosen
             self.forecast = None
@@ -663,7 +687,8 @@ class App:
         self.page.show_dialog(ft.AlertDialog(
             title="Settings", bgcolor=C.PANEL,
             content=ft.Column([name, g, ft.Row([lat, lon]), ft.Row([mins, own]), ft.Row([ahead, days]),
-                               ft.Row([logger, path]), until, problem],
+                               ft.Row([logger, path, ft.IconButton(ft.Icons.FOLDER_OPEN, tooltip="Choose the log",
+                                                                   on_click=browse)]), until, problem],
                               width=440, tight=True, spacing=14),
             actions=[ft.TextButton("Cancel", on_click=lambda e: self.page.pop_dialog()),
                      ft.FilledButton("Save", on_click=done)]))
