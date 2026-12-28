@@ -1,50 +1,45 @@
 @echo off
-REM Build FFGreyline Windows EXE
-REM Run this from your activated venv
+REM Builds dist\FFGreyline\FFGreyline.exe, which runs without Python.
+setlocal
+cd /d "%~dp0"
 
+set "PY=C:\Python314\python.exe"
+if not exist "%PY%" set "PY=python"
+
+if exist ".venv-build\ready.txt" goto build
+echo Setting up the build tools. This takes a few minutes the first time...
+"%PY%" -m venv --clear .venv-build
+if errorlevel 1 goto fail
+".venv-build\Scripts\python.exe" -m pip install -r requirements-build.txt
+if errorlevel 1 goto fail
+echo ok> ".venv-build\ready.txt"
+
+:build
+echo Building FFGreyline.exe...
+set "PYTHONUTF8=1"
+for /f %%v in ('".venv-build\Scripts\python.exe" -c "import engine; print(engine.__version__)"') do set "VER=%%v"
+if exist "build\out\FFGreyline.exe" del "build\out\FFGreyline.exe"
+".venv-build\Scripts\flet.exe" pack main.py --name FFGreyline --icon assets\icon.ico --distpath build\out --add-data "assets;assets" --product-name FFGreyline --file-description FFGreyline --product-version %VER% --file-version %VER%.0 --company-name N4LR --copyright "N4LR" -y
+if errorlevel 1 goto fail
+if not exist "build\out\FFGreyline.exe" goto fail
+
+if not exist "dist\FFGreyline" mkdir "dist\FFGreyline"
+copy /y "build\out\FFGreyline.exe" "dist\FFGreyline\FFGreyline.exe" >nul
+if errorlevel 1 goto busy
 echo.
-echo ========================================
-echo FFGreyline EXE Builder
-echo ========================================
-echo.
-
-REM Make sure pyinstaller is installed
-echo Installing/updating pyinstaller...
-pip install pyinstaller --quiet
-
-echo.
-echo Building EXE with Flet...
-echo This may take a few minutes...
-echo.
-
-REM Build with flet pack (recommended for Flet apps)
-flet pack ffgreyline.py --name FFGreyline --icon icon.ico --add-data "k2ff_spider.png;." 2>nul
-
-REM If flet pack fails, use pyinstaller directly
-if %ERRORLEVEL% NEQ 0 (
-    echo Flet pack not available, using PyInstaller directly...
-    pyinstaller --name=FFGreyline --onefile --windowed --icon=icon.ico --add-data "k2ff_spider.png;." ffgreyline.py
-)
-
-echo.
-if exist "dist\FFGreyline.exe" (
-    echo ========================================
-    echo SUCCESS!
-    echo ========================================
-    echo.
-    echo Your EXE is ready: dist\FFGreyline.exe
-    echo.
-    echo You can now:
-    echo   1. Test it: dist\FFGreyline.exe
-    echo   2. Share it with K2FF!
-    echo.
-) else (
-    echo ========================================
-    echo BUILD FAILED
-    echo ========================================
-    echo.
-    echo Check errors above and try again.
-    echo.
-)
-
+echo Done: dist\FFGreyline\FFGreyline.exe
+explorer "dist\FFGreyline"
 pause
+exit /b 0
+
+:busy
+echo.
+echo The new .exe was built, but the old one is still running. Close FFGreyline and try again.
+pause
+exit /b 1
+
+:fail
+echo.
+echo The build didn't finish. Copy the messages above and send them to Claude.
+pause
+exit /b 1
