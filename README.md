@@ -45,8 +45,9 @@ change the time, and **Live** returns to now.
 
 ## Works with
 
-Logger32, Log4OM 2 (SQLite logbooks), N3FJP Amateur Contact Log, and any ADIF file. LoTW and
-paper cards count as confirmed. eQSL doesn't, because it doesn't count for DXCC. The log readers
+Logger32, Log4OM 2 (SQLite logbooks), N3FJP Amateur Contact Log, DXKeeper, and any ADIF file. LoTW and
+paper cards count as confirmed. eQSL doesn't, because it doesn't count for DXCC. Choose your
+logger in Settings, and FFGreyline looks for its log in the usual place. The log readers
 come from [LRDigiMon](https://github.com/gmacie/LRDigiMon).
 
 **Logger32 users:** Logger32 locks its database while it's open. Close it once with FFGreyline

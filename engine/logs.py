@@ -1,4 +1,4 @@
-"""Reads your log: Logger32, Log4OM 2, N3FJP or any ADIF file. Never writes to it.
+"""Reads your log: Logger32, Log4OM 2, N3FJP, DXKeeper or any ADIF file. Never writes to it.
 
 The readers come from LRDigiMon (github.com/gmacie/LRDigiMon, MIT license), kept
 as close to the original as possible so that fixes can be copied across.
@@ -13,7 +13,7 @@ LOGBOOK = "Logbook32"
 COPY = str(settings.DATA / "log_copy.json")
 EXPORTS = r"reports\*_all_*.adi"     # used only until the database is read once
 
-LOGGERS = ["Logger32", "Log4OM", "N3FJP", "ADIF"]
+LOGGERS = ["Logger32", "Log4OM", "N3FJP", "DXKeeper", "ADIF"]
 PLAN = [(1.8, 2, "160m"), (3.5, 4, "80m"), (5, 5.5, "60m"), (7, 7.3, "40m"),
         (10.1, 10.15, "30m"), (14, 14.35, "20m"), (18, 18.2, "17m"),
         (21, 21.45, "15m"), (24.8, 25, "12m"), (28, 29.7, "10m"), (50, 54, "6m")]
@@ -389,13 +389,11 @@ class Log4OM(FileLog):
         return out
 
 
-class N3FJP(FileLog):
-    """N3FJP's Access database (LogData.mdb), read with the Access engine that is
-    part of Windows. That engine is 32-bit, hence the 32-bit PowerShell. It works
-    on a temporary copy so that the live log is never opened by it."""
-    label = "N3FJP"
-    FIELDS = ["fldCall", "fldBand", "fldMode", "fldDateStr", "fldCountryDXCC",
-              "fldGridR", "fldQSLR", "fldQSLConfByR"]
+class AccessLog(FileLog):
+    """A log kept in an Access database, read with the Access engine that is part of
+    Windows. That engine is 32-bit, hence the 32-bit PowerShell. It works on a
+    temporary copy so that the live log is never opened by it."""
+    TABLE, FIELDS = "", []
     SCRIPT = r"""
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=New-Object System.Text.UTF8Encoding($false)
@@ -409,7 +407,7 @@ foreach($p in 'Microsoft.Jet.OLEDB.4.0','Microsoft.ACE.OLEDB.16.0','Microsoft.AC
   }catch{$why+=$p+': '+$_.Exception.Message+' ';$c=$null}
 }
 if($c -eq $null){[Console]::Error.WriteLine($why);exit 2}
-$q=$c.CreateCommand();$q.CommandText='SELECT * FROM tblContacts'
+$q=$c.CreateCommand();$q.CommandText='SELECT * FROM ['+$env:FFGREYLINE_TABLE+']'
 $r=$q.ExecuteReader()
 $n=@{};for($i=0;$i -lt $r.FieldCount;$i++){$n[$r.GetName($i).ToLower()]=$i}
 $w=@($env:FFGREYLINE_FIELDS.Split(','))
@@ -433,7 +431,7 @@ $c.Close()
         with tempfile.TemporaryDirectory(prefix="ffgreyline_") as tmp:
             copy = os.path.join(tmp, "log.mdb")
             shutil.copyfile(self.path, copy)
-            env = dict(os.environ, FFGREYLINE_MDB=copy,
+            env = dict(os.environ, FFGREYLINE_MDB=copy, FFGREYLINE_TABLE=self.TABLE,
                        FFGREYLINE_FIELDS=",".join(self.FIELDS))
             done = subprocess.run(
                 [shell, "-NoProfile", "-NonInteractive", "-Command", self.SCRIPT],
@@ -448,18 +446,49 @@ $c.Close()
             v = line.split("\t")
             if len(v) != len(self.FIELDS):
                 continue
-            call, band, mode, date, dxcc, grid, rcvd, by = v
-            r = {"CALL": call, "BAND": band, "MODE": mode, "DXCC": dxcc,
-                 "GRIDSQUARE": grid, "QSO_DATE": re.sub(r"\D", "", date)[:8]}
-            # Confirmed by: C card, L LoTW. E, Q and B don't count for DXCC.
-            by = by.strip().upper()
-            if rcvd.strip().upper() == "Y":
-                if "L" in by:
-                    r["LOTW_QSL_RCVD"] = "Y"
-                if "C" in by or not by:
-                    r["QSL_RCVD"] = "Y"
-            out.append(r)
+            out.append(self.record(*v))
         return out
+
+    @staticmethod
+    def record(*values):
+        raise NotImplementedError
+
+
+class N3FJP(AccessLog):
+    """N3FJP Amateur Contact Log's LogData.mdb."""
+    label = "N3FJP"
+    TABLE = "tblContacts"
+    FIELDS = ["fldCall", "fldBand", "fldMode", "fldCountryDXCC", "fldQSLR", "fldQSLConfByR"]
+
+    @staticmethod
+    def record(call, band, mode, dxcc, rcvd, by):
+        r = {"CALL": call, "BAND": band, "MODE": mode, "DXCC": dxcc}
+        # Confirmed by: C card, L LoTW. E, Q and B don't count for DXCC. N3FJP often
+        # leaves "QSL received" at N for a LoTW confirmation, so go by the letters.
+        by = by.strip().upper()
+        if "L" in by:
+            r["LOTW_QSL_RCVD"] = "Y"
+        if "C" in by or (not by and rcvd.strip().upper() == "Y"):
+            r["QSL_RCVD"] = "Y"
+        return r
+
+
+class DXKeeper(AccessLog):
+    """DXLab's DXKeeper log (.mdb)."""
+    label = "DXKeeper"
+    TABLE = "QSOs"
+    FIELDS = ["Call", "Band", "Mode", "DXCCID", "QSL_Rcvd", "APP_DXKeeper_LotW_QSL_RCVD",
+              "PrimaryInvalid"]
+
+    @staticmethod
+    def record(call, band, mode, dxcc, card, lotw, invalid):
+        r = {"CALL": call, "BAND": band, "MODE": mode, "DXCC": dxcc}
+        if invalid.strip().upper() == "Y":      # marked as not valid for DXCC
+            r["DXCC"] = "0"
+        for field, value in (("QSL_RCVD", card), ("LOTW_QSL_RCVD", lotw)):
+            if value.strip().upper() in ("Y", "V"):         # yes, or verified (credited)
+                r[field] = "Y"
+        return r
 
 
 class AdifLog(FileLog):
@@ -487,21 +516,53 @@ class AdifLog(FileLog):
         return out
 
 
-def find_n3fjp():
-    """The usual LogData.mdb locations; the most recently used one, or ''."""
-    home, found = os.path.expanduser("~"), []
-    for docs in {os.path.join(home, "Documents"),
-                 os.path.join(os.environ.get("OneDrive") or home, "Documents")}:
-        found += glob.glob(os.path.join(glob.escape(docs), "Affirmatech", "N3FJP Software",
-                                        "*", "LogData.mdb"))
-    return max(found, key=os.path.getmtime, default="")
+def _newest(paths):
+    return max((p for p in paths if os.path.isfile(p)), key=os.path.getmtime, default="")
+
+
+def _documents():
+    home = os.path.expanduser("~")
+    return {os.path.join(home, "Documents"),
+            os.path.join(os.environ.get("OneDrive") or home, "Documents")}
+
+
+def _find_log4om():
+    """The logbook named in Log4OM's own settings."""
+    found = []
+    roots = [os.path.join(d, "LOG4OM2") for d in _documents()]
+    roots.append(os.path.join(os.environ.get("APPDATA") or "none", "Log4OM2"))
+    for root in roots:
+        for path in glob.glob(os.path.join(glob.escape(root), "**", "*.json"), recursive=True):
+            try:
+                with open(path, encoding="utf-8", errors="replace") as f:
+                    text = f.read(5_000_000)
+            except OSError:
+                continue
+            for m in re.findall(r'"([^"\r\n]+\.sqlite)"', text, re.I):
+                found.append(m.replace("\\\\", "\\"))
+    return _newest(found)
+
+
+def find_log(kind):
+    """Where this logger usually keeps its log; the most recently used one, or ''."""
+    if kind == "Logger32":
+        return LOGGER32 if os.path.isfile(os.path.join(LOGGER32, LOGBOOK + ".isd")) else ""
+    if kind == "Log4OM":
+        return _find_log4om()
+    if kind == "N3FJP":
+        return _newest(p for d in _documents() for p in glob.glob(os.path.join(
+            glob.escape(d), "Affirmatech", "N3FJP Software", "*", "LogData.mdb")))
+    if kind == "DXKeeper":
+        return _newest(p for root in (r"C:\DXLab", r"C:\Program Files (x86)\DXLab")
+                       for p in glob.glob(os.path.join(root, "DXKeeper", "*.mdb")))
+    return ""
 
 
 def open_log(kind, path, cty):
+    path = path or find_log(kind)
+    if not path:
+        raise LogError(f"Choose your {kind} log in Settings.")
     if kind == "Logger32":
         return Logger32Log(path)
-    if kind == "N3FJP" and not path:
-        path = find_n3fjp()
-    if not path:
-        raise LogError(f"Choose your {kind} log file first.")
-    return {"Log4OM": Log4OM, "N3FJP": N3FJP, "ADIF": AdifLog}[kind](path, cty)
+    return {"Log4OM": Log4OM, "N3FJP": N3FJP, "DXKeeper": DXKeeper,
+            "ADIF": AdifLog}[kind](path, cty)
