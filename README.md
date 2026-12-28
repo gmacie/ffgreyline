@@ -15,8 +15,11 @@ protected your PC". If so, click **More info**, then **Run anyway**.
 **From source:** install [Python](https://www.python.org/downloads/) 3.14 on Windows, download
 this repository, and double-click `run.bat`.
 
-Start by setting your location and logger in Settings (the gear). The first run downloads the
-country list, and after that it works offline.
+Start by setting your location and logger in Settings (the gear). It works offline.
+
+FFGreyline comes with a list of the 340 DXCC entities. For full callsign lookup it uses the
+country file that JTDX, WSJT-X or Logger32 keeps, or a `cty.dat` from
+[country-files.com](https://www.country-files.com/) saved in its `data` folder.
 
 ## Greyline now
 

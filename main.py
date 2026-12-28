@@ -57,7 +57,8 @@ class App:
     def __init__(self, page: ft.Page):
         self.page = page
         self.cfg = settings.load()
-        self.cty = cty.load_cached(CTY_FILE)
+        self.cty = cty.load_cached(CTY_FILE) or cty.built_in()
+        self.cty_ready = asyncio.Event()    # set once we've looked for a fuller list on this PC
         self.places: list[cty.Place] = []
         self.found: list[sun.Overlap] = []
         self.log: logs.Log | None = None
@@ -251,10 +252,6 @@ class App:
             self.map.redraw("greyline")
             return
         c, t = self.cfg, self.scene.t
-        if not self.cty:
-            self.own_text.value, self.own_sub.value = "Waiting for the country list", ""
-            self.jumps.visible = False
-            return
         if not self.spots:
             self.spots = greyline.spots(self.cty)
         if not self.forecast or not self.forecast.covers(t):
@@ -338,6 +335,7 @@ class App:
 
     async def watch_log(self) -> None:
         """Open the log, then pick up new QSOs every minute."""
+        await self.cty_ready.wait()
         key = None
         while True:
             want = self.log_choice()
@@ -347,7 +345,7 @@ class App:
                     self.log_note = "No log chosen. Add yours in Settings to see what you need."
                 else:
                     try:
-                        log = await asyncio.to_thread(logs.open_log, *want, self.cty and Finder(self.cty))
+                        log = await asyncio.to_thread(logs.open_log, *want, Finder(self.cty))
                         if want == self.log_choice():
                             self.log = log
                     except Exception as ex:
@@ -390,8 +388,7 @@ class App:
         if grid.is_grid(q):
             g = q[:2].upper() + q[2:4] + q[4:].lower()
             out.append(cty.Place(g, "Grid", *grid.to_latlon(g)))
-        if self.cty:
-            out += self.cty.search(q)
+        out += self.cty.search(q)
         return out[:8]
 
     def on_target_typed(self, e) -> None:
@@ -410,8 +407,7 @@ class App:
         if places:
             self.choose(places[0])
         elif q.strip():
-            self.say("Country list isn't loaded yet. Enter a grid or click the map." if not self.cty
-                     else f"Nothing matches “{q.strip()}”. Try a prefix, a country or a grid.", C.ERROR)
+            self.say(f"Nothing matches “{q.strip()}”. Try a prefix, a country or a grid.", C.ERROR)
             self.page.update()
 
     def on_map_pick(self, lat: float, lon: float) -> None:
@@ -695,29 +691,37 @@ class App:
         self.page.update()
 
     async def refresh_cty(self) -> None:
-        if self.cty and not cty.is_stale(CTY_FILE):
+        """Move up to the fullest country list on this PC, then try for a newer CTY.DAT."""
+        have_own = self.cty.source == "CTY.DAT"
+        if not have_own:
+            folder = self.cfg.log_path if self.cfg.logger == "Logger32" else logs.LOGGER32
+            found = await asyncio.to_thread(cty.find_on_pc, folder)
+            if found:
+                self.use_cty(found)
+        self.cty_ready.set()
+        if have_own and not cty.is_stale(CTY_FILE):
             return
-        if not self.cty:
-            self.say("Downloading the country list…")
-            self.page.update()
         try:
-            self.cty = await asyncio.to_thread(cty.download, CTY_FILE)
-            self.spots, self.forecast = [], None
-            self.show_greyline()
-            self.say(f"Country list updated: {self.cty.dxcc_count} DXCC entities.")
-        except Exception as ex:   # offline, blocked, bad file: carry on with what we have
-            self.say("Couldn't update the country list, using the saved one." if self.cty else
-                     f"No country list ({ex}). Grids and map clicks still work.",
-                     C.MUTED if self.cty else C.ERROR)
+            self.use_cty(await asyncio.to_thread(cty.download, CTY_FILE))
+        except Exception:           # offline, or the site turned us away: what we have is fine
+            if self.cty.source == "the built-in list":
+                self.say("Using the built-in country list. For full callsign lookup, save cty.dat from "
+                         "country-files.com in the data folder.")
+                self.page.update()
+
+    def use_cty(self, new: cty.Cty) -> None:
+        self.cty = new
+        self.spots, self.forecast = [], None
+        self.show_greyline()
         self.page.update()
 
 
 async def smoke_test(app: App) -> None:
     """For the release build: open, draw, show the next sunset, save, take a picture, close."""
     try:
-        for _ in range(60):             # the country list may still be downloading
+        for _ in range(60):
             await asyncio.sleep(1)
-            if app.map.ready and app.cty:
+            if app.map.ready:
                 break
         if not app.map.ready:
             raise RuntimeError("the map never appeared")

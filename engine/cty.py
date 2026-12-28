@@ -1,11 +1,23 @@
-"""CTY.DAT: parsing, callsign lookup, search, and a local cached copy."""
+"""Countries: callsign lookup and search.
+
+The list comes from the best source available: our own copy of CTY.DAT, one that
+JTDX or WSJT-X keeps, Logger32's cty.xml, or the built-in list of the 340 DXCC
+entities and their main prefixes, which is always there.
+"""
 from __future__ import annotations
 
+import csv
+import os
 import re
 import time
 import urllib.request
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
+
+from engine.logs import DXCC
+from engine.settings import ASSETS
 
 URL = "https://www.country-files.com/cty/cty.dat"
 MAX_AGE = 30 * 86400
@@ -35,6 +47,8 @@ class Place:
 
 
 class Cty:
+    source = "CTY.DAT"
+
     def __init__(self, text: str = ""):
         self.entities: list[Entity] = []
         self._prefixes: dict[str, tuple[Entity, float, float]] = {}
@@ -47,8 +61,11 @@ class Cty:
         if len(parts) < 9:
             return
         f = [p.strip() for p in parts]
-        ent = Entity(f[0], f[7].lstrip("*").upper(), f[3], float(f[4]), -float(f[5]) + 0.0,
-                     not f[7].startswith("*"))
+        try:
+            lat, lon = float(f[4]), -float(f[5]) + 0.0
+        except ValueError:
+            return                          # not a country record
+        ent = Entity(f[0], f[7].lstrip("*").upper(), f[3], lat, lon, not f[7].startswith("*"))
         self.entities.append(ent)
         for token in f[8].split(","):
             token = token.strip()
@@ -129,12 +146,59 @@ class Cty:
         return out[:limit]
 
 
+def built_in() -> Cty:
+    """The 340 DXCC entities with their main prefixes. Needs nothing but the app itself."""
+    cty = Cty()
+    cty.source = "the built-in list"
+    with open(ASSETS / "countries.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            e = Entity(r["name"], r["prefix"], r["continent"], float(r["lat"]), float(r["lon"]))
+            cty.entities.append(e)
+            cty._prefixes[e.prefix] = (e, e.lat, e.lon)
+    return cty
+
+
+def from_club_log(path: Path) -> Cty:
+    """Logger32 keeps Club Log's cty.xml up to date. It adds every prefix and
+    callsign exception in force today to the built-in list."""
+    cty = built_in()
+    by_number = {int(DXCC[e.prefix]): e for e in cty.entities}
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    for section in ET.parse(path).getroot():
+        table = {"prefixes": cty._prefixes, "exceptions": cty._calls}.get(section.tag.split("}")[-1])
+        if table is None:
+            continue
+        for item in section:
+            v = {c.tag.split("}")[-1]: c.text or "" for c in item}
+            e = by_number.get(int(v.get("adif") or 0))
+            if e and v.get("call") and (v.get("start") or "0")[:19] <= now <= (v.get("end") or "9")[:19]:
+                table[v["call"].upper()] = (e, e.lat, e.lon)
+    if len(cty._prefixes) < 1000:
+        raise ValueError(f"{path} is incomplete")
+    cty.source = "Logger32"
+    return cty
+
+
 def load_cached(path: Path) -> Cty | None:
     try:
         cty = Cty(path.read_text(encoding="latin-1"))
     except (OSError, ValueError):
         return None
     return cty if cty.dxcc_count >= 300 else None
+
+
+def find_on_pc(logger32: str) -> Cty | None:
+    """The newest good cty.dat that JTDX or WSJT-X keeps, or else Logger32's list."""
+    local = Path(os.environ.get("LOCALAPPDATA") or "none")
+    files = [p for app in ("JTDX", "WSJT-X", "WS") for p in local.glob(f"{app}*/cty.dat")]
+    for p in sorted(files, key=lambda p: p.stat().st_mtime, reverse=True):
+        if cty := load_cached(p):
+            cty.source = p.parent.name
+            return cty
+    try:
+        return from_club_log(Path(logger32) / "cty.xml")
+    except (OSError, ValueError, KeyError, ET.ParseError):
+        return None
 
 
 def is_stale(path: Path) -> bool:
@@ -151,7 +215,7 @@ def download(path: Path) -> Cty:
         text = r.read().decode("latin-1")
     cty = Cty(text)
     if cty.dxcc_count < 300:
-        raise ValueError("the downloaded CTY.DAT is incomplete")
+        raise ValueError("the site didn't send a country file")
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".new")
     tmp.write_text(text, encoding="latin-1", newline="")
