@@ -1,2 +1,2 @@
-flet==0.23.2
-pyinstaller
+flet==1.2.2
+flet-desktop==1.2.2

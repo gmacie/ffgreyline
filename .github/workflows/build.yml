@@ -1,0 +1,84 @@
+name: Build
+
+# Every push to main, and every pull request, is tested and built. A version tag
+# (v2.1.0) also puts FFGreyline.exe on that release, creating the release if there
+# isn't one.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Version
+        run: |
+          $v = python -c "import engine; print(engine.__version__)"
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and "v$v" -ne $env:GITHUB_REF_NAME) {
+            throw "Tag is $env:GITHUB_REF_NAME but __version__ is $v"
+          }
+          "VERSION=$v" >> $env:GITHUB_ENV
+
+      - name: Test
+        run: |
+          pip install -r requirements-build.txt pytest
+          python -m pytest -v
+
+      - name: Build
+        run: >
+          flet pack main.py --name FFGreyline --icon assets/icon.ico
+          --distpath build/out --add-data "assets;assets"
+          --product-name FFGreyline --file-description FFGreyline
+          --product-version $env:VERSION --file-version "$env:VERSION.0"
+          --company-name N4LR --copyright N4LR -y
+
+      - name: The .exe opens, draws the map and saves its settings beside itself
+        timeout-minutes: 4
+        run: |
+          mkdir try | Out-Null
+          Copy-Item build/out/FFGreyline.exe try
+          $p = Start-Process try/FFGreyline.exe "--smoke-test" -PassThru -Wait
+          if (Test-Path try/data/smoke-error.txt) { Get-Content try/data/smoke-error.txt }
+          if ($p.ExitCode -ne 0) { throw "Exit code $($p.ExitCode)" }
+          if (-not (Test-Path try/data/settings.json)) { throw "No settings saved" }
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Screenshot
+          path: try/data/smoke.png
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: FFGreyline
+          path: build/out/FFGreyline.exe
+
+      - name: Add to the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:GITHUB_REF_NAME --verify-tag --prerelease --generate-notes --title "FFGreyline $env:GITHUB_REF_NAME"
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          gh release upload $env:GITHUB_REF_NAME build/out/FFGreyline.exe --clobber
+          exit $LASTEXITCODE

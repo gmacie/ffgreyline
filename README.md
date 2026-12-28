@@ -1,123 +1,70 @@
-# Dark Overlap Calculator
+# FFGreyline
 
-Calculate overlapping darkness periods between your location and DX targets for optimal ham radio operations.
+Shows which countries are at their sunrise or sunset while you are at yours, on a live
+greyline map. For the low bands: 160, 80, 60, 40 and 30 meters. In honor of K2FF.
 
-## Features
+It never changes your log, and it sends nothing off your PC.
 
-- **Two overlap periods per day**: Morning (2+ hours) and Evening (minutes)
-- **Grid square support**: Enter Maidenhead grid squares or lat/lon coordinates
-- **Flexible date ranges**: 7, 10, 14 days, or custom ranges
-- **Persistent settings**: Save your home location
-- **Export results**: Save calculations to text files
-- **Country presets**: Quick selection of 15+ countries
+## Install
 
-## Installation
+**The easy way:** download `FFGreyline.exe` from the
+[latest release](https://github.com/gmacie/ffgreyline/releases), put it in a folder of its own,
+and run it. You don't need Python. The program isn't code-signed, so Windows may say "Windows
+protected your PC". If so, click **More info**, then **Run anyway**.
 
-### Windows
+**From source:** install [Python](https://www.python.org/downloads/) 3.14 on Windows, download
+this repository, and double-click `run.bat`.
 
-1. **Clone or download** to `C:\ffgreyline`
+Start by setting your location and logger in Settings (the gear). The first run downloads the
+country list, and after that it works offline.
 
-2. **Create virtual environment**:
-   ```cmd
-   cd C:\ffgreyline
-   python -m venv venv
-   ```
+## Greyline now
 
-3. **Activate virtual environment**:
-   ```cmd
-   venv\Scripts\activate
-   ```
+Each country is a dot sliding left to right. The thin line is on the way in, the thick part is
+the greyline, and the tick is their sunrise (SR) or sunset (SS). The map shows the same
+countries, with rings for the ones on the way. Click one in the list to see its path.
 
-4. **Install dependencies**:
-   ```cmd
-   pip install -r requirements.txt
-   ```
+- **Only ones I need** reads your log and shows the bands you still need.
+- **Band boxes:** uncheck a band to ignore it, such as 160 on a noisy night. On 60m, which earns
+  no DXCC credit, worked is enough.
+- **Next sunset / Next sunrise** shows what will be there. **Play** runs through your greyline.
+- The minutes, and whether you need a band worked or confirmed, are in Settings.
 
-5. **Run the application**:
-   ```cmd
-   python dark_overlap_pro_gui.py
-   ```
+Large countries such as Russia, China, Australia and Brazil are split into regions.
 
-### Linux/Mac
+## One station
 
-1. **Clone or download** to your preferred directory
+Type a country, prefix, callsign or grid, or click the map, to list every period when both ends
+are dark. Click one to see it on the map. **Export** saves the list as a text file.
 
-2. **Create virtual environment**:
-   ```bash
-   python3 -m venv venv
-   ```
+The strip under the map shows daylight, dark and greyline at each end. Click or drag it to
+change the time, and **Live** returns to now.
 
-3. **Activate virtual environment**:
-   ```bash
-   source venv/bin/activate
-   ```
+## Works with
 
-4. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+Logger32, Log4OM 2 (SQLite logbooks), N3FJP Amateur Contact Log, and any ADIF file. LoTW and
+paper cards count as confirmed. eQSL doesn't, because it doesn't count for DXCC. The log readers
+come from [LRDigiMon](https://github.com/gmacie/LRDigiMon).
 
-5. **Run the application**:
-   ```bash
-   python dark_overlap_pro_gui.py
-   ```
+**Logger32 users:** Logger32 locks its database while it's open. Close it once with FFGreyline
+running, and FFGreyline saves a copy to use alongside Logger32's audit trail. Until then it uses
+your newest full ADIF export, if there is one.
 
-## Quick Start
+Settings, the country list and the log copy are kept in a `data` folder beside the program. If you
+share FFGreyline, send only the `.exe`.
 
-1. **First Run**: Go to Settings tab and configure your home location (name, grid square or lat/lon)
-2. **Calculate**: Switch to Calculate tab, select target location or enter grid square
-3. **Set Date Range**: Use quick buttons or enter custom dates
-4. **Calculate**: Click "Calculate Overlaps" to see results
-5. **Export**: Save results to file for logging
+## For developers
 
-## Understanding the Results
+- `engine/` has the sun, grid, country, log and greyline code, with no UI in it.
+- `ui/worldmap.py` is the map. Each feature is a `Layer`, added with `map.add_layer()`.
+- `main.py` is the main screen.
+- Run the tests with `python -m pytest`. `build_exe.bat` builds the `.exe` on your own PC.
 
-### Morning Overlap (Blue)
-- Occurs around 10:45-13:00 UTC
-- Duration: ~120 minutes
-- Target's sunset while you're still dark from previous night
-- Best for long-path propagation
+To release, change `__version__` in `engine/__init__.py`, merge to `main`, then push a matching tag
+such as `v2.1.0`. GitHub builds the `.exe` and attaches it to a pre-release.
 
-### Evening Overlap (Green)
-- Occurs around 23:00-23:30 UTC
-- Duration: ~15 minutes (decreases over time)
-- Your sunset while target is still dark
-- Good for short-path operations
-
-## Grid Square Examples
-
-- **North America**: EM50bw (Lucedale, MS), FN20 (New York)
-- **Europe**: JO42 (Germany), IO91 (London)
-- **Asia**: PM95 (Cambodia), QM05 (Japan)
-- **Oceania**: QF22 (Sydney)
-
-## Configuration File
-
-Settings are saved to: `~/.dark_overlap_config.json` (or `%USERPROFILE%\.dark_overlap_config.json` on Windows)
-
-You can manually edit this file if needed:
-```json
-{
-  "home_name": "Lucedale, MS",
-  "home_lat": 30.925,
-  "home_lon": -88.59,
-  "home_grid": "EM50bw",
-  "default_days": 10
-}
-```
-
-## For DX Operations
-
-Use the overlap periods to plan:
-- **Nets and skeds**: Schedule when both stations are dark
-- **Contest planning**: Know optimal times for specific DX entities
-- **Band planning**: Different bands work better during different overlap periods
-- **Propagation analysis**: Combine with propagation tools for best results
+Map data: Natural Earth (public domain). Country data: AD1C, [country-files.com](https://www.country-files.com/).
 
 ## License
 
-Free to use for amateur radio operations.
-
-## Author
-
-73 de N4LR
+[MIT](LICENSE)
