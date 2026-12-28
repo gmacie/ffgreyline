@@ -1,0 +1,341 @@
+name,prefix,continent,lat,lon
+Afghanistan,YA,AS,34.7,65.8
+Agalega & St. Brandon,3B6,AF,-10.45,56.67
+Aland Islands,OH0,EU,60.13,20.37
+Alaska,KL,NA,61.4,-148.87
+Albania,ZA,EU,41.0,20.0
+Algeria,7X,AF,28.0,2.0
+American Samoa,KH8,OC,-14.32,-170.78
+Amsterdam & St. Paul Is.,FT/Z,AF,-37.85,77.53
+Andaman & Nicobar Is.,VU4,AS,12.37,92.78
+Andorra,C3,EU,42.58,1.62
+Angola,D2,AF,-12.5,18.5
+Anguilla,VP2E,NA,18.23,-63.0
+Annobon Island,3C0,AF,-1.43,5.62
+Antarctica,CE9,SA,-90.0,0.0
+Antigua & Barbuda,V2,NA,17.07,-61.8
+Argentina,LU,SA,-34.8,-65.92
+Armenia,EK,AS,40.4,44.9
+Aruba,P4,SA,12.53,-69.98
+Ascension Island,ZD8,AF,-7.93,-14.37
+Asiatic Russia,UA9,AS,55.88,84.08
+Asiatic Turkey,TA,AS,39.18,35.65
+Austral Islands,FO/A,OC,-23.37,-149.48
+Australia,VK,OC,-23.7,132.33
+Austria,OE,EU,47.33,13.33
+Aves Island,YV0,NA,15.67,-63.6
+Azerbaijan,4J,AS,40.45,47.37
+Azores,CU,EU,38.7,-27.23
+Bahamas,C6,NA,24.25,-76.0
+Bahrain,A9,AS,26.03,50.53
+Baker & Howland Islands,KH1,OC,0.0,-176.0
+Balearic Islands,EA6,EU,39.6,2.95
+Banaba Island,T33,OC,-0.88,169.53
+Bangladesh,S2,AS,24.12,89.65
+Barbados,8P,NA,13.18,-59.53
+Belarus,EU,EU,54.0,28.0
+Belgium,ON,EU,50.7,4.85
+Belize,V3,NA,16.97,-88.67
+Benin,TY,AF,9.87,2.25
+Bermuda,VP9,NA,32.32,-64.73
+Bhutan,A5,AS,27.4,90.18
+Bolivia,CP,SA,-17.0,-65.0
+Bonaire,PJ4,SA,12.2,-68.25
+Bosnia-Herzegovina,E7,EU,44.32,17.57
+Botswana,A2,AF,-22.0,24.0
+Bouvet,3Y/B,AF,-54.42,3.38
+Brazil,PY,SA,-10.0,-53.0
+British Virgin Islands,VP2V,NA,18.33,-64.75
+Brunei Darussalam,V8,OC,4.5,114.6
+Bulgaria,LZ,EU,42.83,25.08
+Burkina Faso,XT,AF,12.0,-2.0
+Burundi,9U,AF,-3.17,29.78
+Cambodia,XU,AS,12.93,105.13
+Cameroon,TJ,AF,5.38,11.87
+Canada,VE,NA,44.35,-78.75
+Canary Islands,EA8,AF,28.32,-15.85
+Cape Verde,D4,AF,16.0,-24.0
+Cayman Islands,ZF,NA,19.32,-81.22
+Central African Republic,TL,AF,6.75,20.33
+Central Kiribati,T31,OC,-2.83,-171.72
+Ceuta & Melilla,EA9,AF,35.9,-5.27
+Chad,TT,AF,15.8,18.17
+Chagos Islands,VQ9,AF,-7.32,72.42
+Chatham Islands,ZL7,OC,-43.85,-176.48
+Chesterfield Islands,FK/C,OC,-19.87,158.32
+Chile,CE,SA,-30.0,-71.0
+China,BY,AS,36.0,102.0
+Christmas Island,VK9X,OC,-10.48,105.63
+Clipperton Island,FO/C,NA,10.28,-109.22
+Cocos (Keeling) Islands,VK9C,OC,-12.15,96.82
+Cocos Island,TI9,NA,5.52,-87.05
+Colombia,HK,SA,5.0,-74.0
+Comoros,D6,AF,-11.63,43.3
+Conway Reef,3D2/C,OC,-22.0,175.0
+Corsica,TK,EU,42.0,9.0
+Costa Rica,TI,NA,10.0,-84.0
+Cote d'Ivoire,TU,AF,7.58,-5.8
+Crete,SV9,EU,35.23,24.78
+Croatia,9A,EU,45.18,15.3
+Crozet Island,FT/W,AF,-46.42,51.75
+Cuba,CM,NA,21.5,-80.0
+Curacao,PJ2,SA,12.17,-69.0
+Cyprus,5B,AS,35.0,33.0
+Czech Republic,OK,EU,50.0,16.0
+DPR of Korea,P5,AS,39.78,126.3
+Dem. Rep. of the Congo,9Q,AF,-3.12,23.03
+Denmark,OZ,EU,56.0,10.0
+Desecheo Island,KP5,NA,18.08,-67.88
+Djibouti,J2,AF,11.75,42.35
+Dodecanese,SV5,EU,36.17,27.93
+Dominica,J7,NA,15.43,-61.35
+Dominican Republic,HI,NA,19.13,-70.68
+Ducie Island,VP6/D,OC,-24.7,-124.8
+East Malaysia,9M6,OC,2.68,113.32
+Easter Island,CE0Y,SA,-27.1,-109.37
+Eastern Kiribati,T32,OC,1.8,-157.35
+Ecuador,HC,SA,-1.4,-78.4
+Egypt,SU,AF,26.28,28.6
+El Salvador,YS,NA,14.0,-89.0
+England,G,EU,52.77,-1.47
+Equatorial Guinea,3C,AF,1.7,10.33
+Eritrea,E3,AF,15.0,39.0
+Estonia,ES,EU,59.0,25.0
+Ethiopia,ET,AF,9.0,39.0
+European Russia,UA,EU,53.65,41.37
+Falkland Islands,VP8,SA,-51.63,-58.72
+Faroe Islands,OY,EU,62.07,-6.93
+Fed. Rep. of Germany,DL,EU,51.0,10.0
+Fernando de Noronha,PY0F,SA,-3.85,-32.43
+Fiji,3D2,OC,-17.78,177.92
+Finland,OH,EU,63.78,27.08
+France,F,EU,46.0,2.0
+Franz Josef Land,R1FJ,EU,80.68,49.92
+French Guiana,FY,SA,4.0,-53.0
+French Polynesia,FO,OC,-17.65,-149.4
+Gabon,TR,AF,-0.37,11.73
+Galapagos Islands,HC8,SA,-0.78,-91.03
+Georgia,4L,AS,42.0,45.0
+Ghana,9G,AF,7.7,-1.57
+Gibraltar,ZB,EU,36.15,-5.37
+Glorioso Islands,FT/G,AF,-11.55,47.28
+Greece,SV,EU,39.78,21.78
+Greenland,OX,NA,74.0,-42.78
+Grenada,J3,NA,12.13,-61.68
+Guadeloupe,FG,NA,16.13,-61.67
+Guam,KH2,OC,13.37,144.7
+Guantanamo Bay,KG4,NA,20.0,-75.0
+Guatemala,TG,NA,15.5,-90.3
+Guernsey,GU,EU,49.45,-2.58
+Guinea,3X,AF,11.0,-10.68
+Guinea-Bissau,J5,AF,12.02,-14.8
+Guyana,8R,SA,6.02,-59.45
+Haiti,HH,NA,19.02,-72.18
+Hawaii,KH6,OC,21.12,-157.48
+Heard Island,VK0H,AF,-53.08,73.5
+Honduras,HR,NA,15.0,-87.0
+Hong Kong,VR,AS,22.28,114.18
+Hungary,HA,EU,47.12,19.28
+ITU HQ,4U1I,EU,46.17,6.05
+Iceland,TF,EU,64.8,-18.73
+India,VU,AS,22.5,77.58
+Indonesia,YB,OC,-7.3,109.88
+Iran,EP,AS,32.0,53.0
+Iraq,YI,AS,33.92,42.78
+Ireland,EI,EU,53.13,-8.02
+Isle of Man,GD,EU,54.2,-4.53
+Israel,4X,AS,31.32,34.82
+Italy,I,EU,42.82,12.58
+Jamaica,6Y,NA,18.2,-77.47
+Jan Mayen,JX,EU,71.05,-8.28
+Japan,JA,AS,36.4,138.38
+Jersey,GJ,EU,49.22,-2.18
+Johnston Island,KH3,OC,16.72,-169.53
+Jordan,JY,AS,31.18,36.42
+Juan Fernandez Islands,CE0Z,SA,-33.6,-78.85
+"Juan de Nova, Europa",FT/J,AF,-17.05,42.72
+Kaliningrad,UA2,EU,54.72,20.52
+Kazakhstan,UN,AS,48.17,65.18
+Kenya,5Z,AF,0.32,38.15
+Kerguelen Islands,FT/X,AF,-49.0,69.27
+Kermadec Islands,ZL8,OC,-29.25,-177.92
+Kingdom of eSwatini,3DA,AF,-26.65,31.48
+Kure Island,KH7K,OC,29.0,-178.0
+Kuwait,9K,AS,29.38,47.38
+Kyrgyzstan,EX,AS,41.7,74.13
+Lakshadweep Islands,VU7,AS,11.23,72.78
+Laos,XW,AS,18.2,104.55
+Latvia,YL,EU,57.03,24.65
+Lebanon,OD,AS,33.83,35.83
+Lesotho,7P,AF,-29.22,27.88
+Liberia,EL,AF,6.5,-9.5
+Libya,5A,AF,27.2,16.6
+Liechtenstein,HB0,EU,47.13,9.57
+Lithuania,LY,EU,55.45,23.63
+Lord Howe Island,VK9L,OC,-31.55,159.08
+Luxembourg,LX,EU,50.0,6.0
+Macao,XX9,AS,22.1,113.5
+Macquarie Island,VK0M,OC,-54.6,158.88
+Madagascar,5R,AF,-19.0,46.58
+Madeira Islands,CT3,AF,32.75,-16.95
+Malawi,7Q,AF,-14.0,34.0
+Maldives,8Q,AS,4.15,73.45
+Mali,TZ,AF,18.0,-2.58
+Malpelo Island,HK0/M,SA,3.98,-81.58
+Malta,9H,EU,35.88,14.42
+Mariana Islands,KH0,OC,15.18,145.72
+Market Reef,OJ0,EU,60.0,19.0
+Marquesas Islands,FO/M,OC,-8.92,-140.07
+Marshall Islands,V7,OC,9.08,167.33
+Martinique,FM,NA,14.7,-61.03
+Mauritania,5T,AF,20.6,-10.5
+Mauritius,3B8,AF,-20.35,57.5
+Mayotte,FH,AF,-12.88,45.15
+Mellish Reef,VK9M,OC,-17.4,155.85
+Mexico,XE,NA,21.32,-100.23
+Micronesia,V6,OC,6.88,158.2
+Midway Island,KH4,OC,28.2,-177.37
+Minami Torishima,JD/M,OC,24.28,153.97
+Moldova,ER,EU,47.0,29.0
+Monaco,3A,EU,43.73,7.4
+Mongolia,JT,AS,46.77,102.17
+Montenegro,4O,EU,42.5,19.28
+Montserrat,VP2M,NA,16.75,-62.18
+Morocco,CN,AF,32.0,-5.0
+Mount Athos,SV/A,EU,40.0,24.0
+Mozambique,C9,AF,-18.25,35.0
+Myanmar,XZ,AS,20.0,96.37
+N.Z. Subantarctic Is.,ZL9,OC,-51.62,167.62
+Namibia,V5,AF,-22.0,17.0
+Nauru,C2,OC,-0.52,166.92
+Navassa Island,KP1,NA,18.4,-75.0
+Nepal,9N,AS,27.7,85.33
+Netherlands,PA,EU,52.28,5.47
+New Caledonia,FK,OC,-21.5,165.5
+New Zealand,ZL,OC,-39.03,174.47
+Nicaragua,YN,NA,12.88,-85.05
+Niger,5U,AF,17.63,9.43
+Nigeria,5N,AF,9.87,7.55
+Niue,E6,OC,-19.03,-169.85
+Norfolk Island,VK9N,OC,-29.03,167.93
+North Cook Islands,E5/N,OC,-10.02,-161.08
+North Macedonia,Z3,EU,41.6,21.65
+Northern Ireland,GI,EU,54.73,-6.68
+Norway,LA,EU,61.0,9.0
+Ogasawara,JD/O,AS,27.05,142.2
+Oman,A4,AS,23.6,58.55
+Pakistan,AP,AS,30.0,70.0
+Palau,T8,OC,7.45,134.53
+Palestine,E4,AS,31.28,34.27
+Palmyra & Jarvis Islands,KH5,OC,5.87,-162.07
+Panama,HP,NA,9.0,-80.0
+Papua New Guinea,P2,OC,-9.5,147.12
+Paraguay,ZP,SA,-25.27,-57.67
+Peru,OA,SA,-10.0,-76.0
+Peter 1 Island,3Y/P,SA,-68.77,-90.58
+Philippines,DU,OC,13.0,122.0
+Pitcairn Island,VP6,OC,-25.07,-130.1
+Poland,SP,EU,52.28,18.67
+Portugal,CT,EU,39.5,-8.0
+Pr. Edward & Marion Is.,ZS8,AF,-46.88,37.72
+Pratas Island,BV9P,AS,20.7,116.7
+Puerto Rico,KP4,NA,18.18,-66.55
+Qatar,A7,AS,25.25,51.13
+Republic of Korea,HL,AS,36.23,127.9
+Republic of Kosovo,Z6,EU,42.67,21.17
+Republic of South Sudan,Z8,AF,4.85,31.6
+Republic of the Congo,TN,AF,-1.02,15.37
+Reunion Island,FR,AF,-21.12,55.48
+Revillagigedo,XF4,NA,18.77,-110.97
+Rodriguez Island,3B9,AF,-19.7,63.42
+Romania,YO,EU,45.78,24.7
+Rotuma Island,3D2/R,OC,-12.48,177.08
+Rwanda,9X,AF,-1.75,29.82
+Saba & St. Eustatius,PJ5,NA,17.57,-63.1
+Sable Island,CY0,NA,43.93,-59.9
+Samoa,5W,OC,-13.93,-171.7
+San Andres & Providencia,HK0/A,NA,12.55,-81.72
+San Felix & San Ambrosio,CE0X,SA,-26.28,-80.07
+San Marino,T7,EU,43.95,12.45
+Sao Tome & Principe,S9,AF,0.22,6.57
+Sardinia,IS,EU,40.15,9.27
+Saudi Arabia,HZ,AS,24.2,43.83
+Scarborough Reef,BS7,AS,15.08,117.72
+Scotland,GM,EU,56.82,-4.18
+Senegal,6W,AF,15.2,-14.63
+Serbia,YU,EU,44.0,21.0
+Seychelles,S7,AF,-4.67,55.47
+Sierra Leone,9L,AF,8.5,-13.25
+Singapore,9V,AS,1.37,103.78
+Sint Maarten,PJ7,NA,18.07,-63.07
+Slovak Republic,OM,EU,49.0,20.0
+Slovenia,S5,EU,46.0,14.0
+Solomon Islands,H4,OC,-9.0,160.0
+Somalia,T5,AF,2.03,45.35
+South Africa,ZS,AF,-29.07,22.63
+South Cook Islands,E5/S,OC,-21.9,-157.93
+South Georgia Island,VP8/G,SA,-54.48,-37.08
+South Orkney Islands,VP8/O,SA,-60.6,-45.55
+South Sandwich Islands,VP8/S,SA,-58.43,-26.33
+South Shetland Islands,VP8/H,SA,-62.08,-58.67
+Sov Mil Order of Malta,1A,EU,41.9,12.43
+Spain,EA,EU,40.37,-4.88
+Spratly Islands,1S,AS,9.88,114.23
+Sri Lanka,4S,AS,7.6,80.7
+St. Barthelemy,FJ,NA,17.9,-62.83
+St. Helena,ZD7,AF,-15.97,-5.72
+St. Kitts & Nevis,V4,NA,17.37,-62.78
+St. Lucia,J6,NA,13.87,-61.0
+St. Martin,FS,NA,18.08,-63.03
+St. Paul Island,CY9,NA,47.0,-60.0
+St. Peter & St. Paul,PY0S,SA,0.0,-29.0
+St. Pierre & Miquelon,FP,NA,46.77,-56.2
+St. Vincent,J8,NA,13.23,-61.2
+Sudan,ST,AF,14.47,28.62
+Suriname,PZ,SA,4.0,-56.0
+Svalbard,JW,EU,78.0,16.0
+Swains Island,KH8/S,OC,-11.05,-171.25
+Sweden,SM,EU,61.2,14.57
+Switzerland,HB,EU,46.87,8.12
+Syria,YK,AS,35.38,38.2
+Taiwan,BV,AS,23.72,120.88
+Tajikistan,EY,AS,38.82,71.22
+Tanzania,5H,AF,-5.75,33.92
+Temotu Province,H40,OC,-10.72,165.8
+Thailand,HS,AS,12.6,99.7
+The Gambia,C5,AF,13.4,-16.38
+Timor - Leste,4W,OC,-8.8,126.05
+Togo,5V,AF,8.4,1.28
+Tokelau Islands,ZK3,OC,-9.4,-171.2
+Tonga,A3,OC,-21.22,-175.13
+Trindade & Martim Vaz,PY0T,SA,-20.5,-29.32
+Trinidad & Tobago,9Y,SA,10.38,-61.28
+Tristan da Cunha & Gough,ZD9,AF,-37.13,-12.3
+Tromelin Island,FT/T,AF,-15.88,54.5
+Tunisia,3V,AF,35.4,9.32
+Turkmenistan,EZ,AS,38.0,58.0
+Turks & Caicos Islands,VP5,NA,21.77,-71.75
+Tuvalu,T2,OC,-8.5,179.2
+UK Base Areas on Cyprus,ZC4,AS,35.32,33.57
+US Virgin Islands,KP2,NA,17.73,-64.8
+Uganda,5X,AF,1.92,32.6
+Ukraine,UR,EU,50.0,30.0
+United Arab Emirates,A6,AS,24.0,54.0
+United Nations HQ,4U1U,NA,40.75,-73.97
+United States,K,NA,37.53,-91.67
+Uruguay,CX,SA,-33.0,-56.0
+Uzbekistan,UK,AS,41.4,63.97
+Vanuatu,YJ,OC,-17.67,168.38
+Vatican City,HV,EU,41.9,12.47
+Venezuela,YV,SA,8.0,-66.0
+Vietnam,3W,AS,15.8,107.9
+Wake Island,KH9,OC,19.28,166.63
+Wales,GW,EU,52.28,-3.73
+Wallis & Futuna Islands,FW,OC,-13.3,-176.2
+West Malaysia,9M2,AS,3.95,102.23
+Western Kiribati,T30,OC,1.42,173.0
+Western Sahara,S0,AF,24.82,-13.85
+Willis Island,VK9W,OC,-16.22,150.02
+Yemen,7O,AS,15.65,48.12
+Zambia,9J,AF,-14.22,26.73
+Zimbabwe,Z2,AF,-18.0,31.0

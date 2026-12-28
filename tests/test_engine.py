@@ -149,3 +149,31 @@ def test_needed_bands(tmp_path):
     assert log.needed(339, bands) == ["160m", "80m"]
     assert log.needed(339, bands, "worked") == ["160m"]
     assert log.needed(110, bands) == bands
+
+
+def test_built_in_countries_are_complete():
+    from engine.logs import DXCC
+    c = cty.built_in()
+    assert c.dxcc_count == 340 and len({DXCC[e.prefix] for e in c.entities}) == 340
+    assert c.search("cambodia")[0].label == "Cambodia"
+    assert all(abs(e.lat) <= 90 and abs(e.lon) <= 180 for e in c.entities)
+
+
+def test_web_page_instead_of_country_file(tmp_path):
+    page = tmp_path / "cty.dat"
+    page.write_text("<script>a:b:c:d:0x165,x:f:g:h:i;var j=1;</script>")
+    assert cty.load_cached(page) is None
+
+
+def test_logger32_country_file(tmp_path, monkeypatch):
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "none"))
+    item = "<prefix><call>{}</call><adif>{}</adif>{}</prefix>"
+    many = "".join(item.format(f"Q{n}", 291, "") for n in range(1000))
+    (tmp_path / "cty.xml").write_text(
+        '<clublog xmlns="https://clublog.org/cty/v1.2"><prefixes>' + item.format("JH", 339, "") +
+        item.format("XX1", 339, "<end>1990-01-01T00:00:00+00:00</end>") + many + "</prefixes><exceptions>"
+        "<exception><call>N4XYZ</call><adif>110</adif></exception></exceptions></clublog>")
+    c = cty.find_on_pc(str(tmp_path))
+    assert c.lookup("JH1ABC")[0].name == "Japan" and c.lookup("N4XYZ")[0].name == "Hawaii"
+    assert "XX1" not in c._prefixes
+    assert cty.find_on_pc(str(tmp_path / "missing")) is None
