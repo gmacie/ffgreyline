@@ -90,6 +90,12 @@ class Log:
                 if r.get("LOTW_QSL_RCVD") == "Y" or r.get("QSL_RCVD") == "Y":
                     self.confirmed.add(slot)
 
+    def status(self, dxcc, bands):
+        """(never worked, worked but not confirmed, done), each a list of bands."""
+        new = [b for b in bands if (dxcc, b) not in self.worked]
+        done = [b for b in bands if (dxcc, b) in self.confirmed or b == "60m" and b not in new]
+        return new, [b for b in bands if b not in new and b not in done], done
+
     def needed(self, dxcc, bands, until="confirmed"):
         """The bands in `bands` where this country is still needed.
         60m earns no DXCC credit, so there working it is enough."""

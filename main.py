@@ -94,6 +94,8 @@ class App:
                             on_change=self.on_target_typed, on_submit=self.on_target_submit)
         self.suggest = ft.Column(spacing=0, visible=False)
         self.dx_info = text(color=C.MUTED, size=12)
+        self.dx_needs = text(size=14, visible=False)
+        self.dx_dxcc = 0
         self.start_field = field("Start (UTC)", utc(self.start_day, "%Y-%m-%d"), width=124,
                                  on_submit=self.on_start, on_blur=self.on_start)
         self.days_pick = ft.SegmentedButton(
@@ -109,6 +111,7 @@ class App:
             ft.Row([self.target]),
             self.suggest,
             self.dx_info,
+            self.dx_needs,
             ft.Container(height=2),
             ft.Row([self.start_field, self.days_pick], spacing=10),
             ft.Divider(height=8, color=C.LINE),
@@ -297,7 +300,7 @@ class App:
             self.on_scrub(x)
 
     def on_country(self, e: greyline.Event) -> None:
-        self.choose(cty.Place(e.spot.name, e.spot.prefix, e.spot.lat, e.spot.lon))
+        self.choose(cty.Place(e.spot.name, e.spot.prefix, e.spot.lat, e.spot.lon, e.spot.dxcc))
 
     def toggle_play(self, e=None) -> None:
         self.playing = not self.playing
@@ -378,6 +381,7 @@ class App:
             self.need_switch.value = False
         else:
             self.need_switch.value = self.cfg.needed_only
+        self.show_needs()
         self.show_greyline()
         self.page.update()
 
@@ -416,6 +420,7 @@ class App:
 
     def choose(self, p: cty.Place) -> None:
         self.scene.dx, self.scene.dx_name = (p.lat, p.lon), p.label
+        self.dx_dxcc = p.dxcc
         self.target.value = p.label
         self.suggest.visible = False
         self.selected = None
@@ -423,6 +428,18 @@ class App:
         self.map.redraw("path", "stations")
         self.show_greyline()
         self.recalculate()
+
+    def show_needs(self) -> None:
+        """Which low bands this country is still needed on, for the One station view."""
+        self.dx_needs.visible = bool(self.scene.dx and self.log and self.dx_dxcc)
+        if not self.dx_needs.visible:
+            return
+        groups = zip(("Need", "Not confirmed", "Done"), (C.GREY, C.SUNSET, C.MUTED),
+                     self.log.status(self.dx_dxcc, greyline.BANDS))
+        self.dx_needs.spans = [
+            ft.TextSpan(f"{name} {' '.join(b[:-1] for b in bands)}     ",
+                        ft.TextStyle(color=col, weight=None if name == "Done" else ft.FontWeight.W_600))
+            for name, col, bands in groups if bands]
 
     # ---- dates ----------------------------------------------------------
     def on_start(self, e) -> None:
@@ -458,6 +475,7 @@ class App:
         else:
             self.dx_info.value = "Pick a DX station here, or click it on the map."
             self.found = []
+        self.show_needs()
         self.show_results()
         self.show_status()
         self.show_day()
